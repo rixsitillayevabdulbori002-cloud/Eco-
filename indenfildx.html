@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЭкоМир - Защитим нашу планету</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+            min-height: 100vh;
+            animation: backgroundShift 15s ease-in-out infinite alternate;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 226, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+            animation: floatingOrbs 30s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatingOrbs {
+            0% { 
+                background: 
+                    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+                    radial-gradient(circle at 40% 40%, rgba(120, 219, 226, 0.1) 0%, transparent 50%);
+            }
+            100% { 
+                background: 
+                    radial-gradient(circle at 80% 20%, rgba(120, 119, 198, 0.2) 0%, transparent 50%),
+                    radial-gradient(circle at 20% 80%, rgba(255, 119, 198, 0.25) 0%, transparent 50%),
+                    radial-gradient(circle at 60% 60%, rgba(120, 219, 226, 0.15) 0%, transparent 50%);
+            }
+        }
+
+        @keyframes backgroundShift {
+            0% { 
+                background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+            }
+            25% { 
+                background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #533483 75%, #6a4c93 100%);
+            }
+            50% { 
+                background: linear-gradient(135deg, #16213e 0%, #0f3460 25%, #533483 50%, #6a4c93 75%, #c06c84 100%);
+            }
+            75% { 
+                background: linear-gradient(135deg, #0f3460 0%, #533483 25%, #6a4c93 50%, #c06c84 75%, #f8b500 100%);
+            }
+            100% { 
+                background: linear-gradient(135deg, #533483 0%, #6a4c93 25%, #c06c84 50%, #f8b500 75%, #0a0a0a 100%);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, 
+                rgba(0, 0, 0, 0.95), 
+                rgba(10, 5, 20, 0.95), 
+                rgba(20, 10, 30, 0.95), 
+                rgba(30, 15, 40, 0.95)
+            );
+            backdrop-filter: blur(30px) saturate(180%);
+            padding: 1.5rem 0;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.9),
+                0 0 80px rgba(120, 119, 198, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid transparent;
+            border-image: linear-gradient(90deg, 
+                transparent, 
+                #ff77c7, 
+                #7c3aed, 
+                #06b6d4, 
+                #ff77c7, 
+                transparent
+            ) 1;
+            animation: headerGlow 12s ease-in-out infinite alternate;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 119, 199, 0.1), 
+                rgba(124, 58, 237, 0.1), 
+                rgba(6, 182, 212, 0.1), 
+                transparent
+            );
+            animation: headerShimmer 8s linear infinite;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                #ff77c7 20%, 
+                #7c3aed 40%, 
+                #06b6d4 60%, 
+                #ff77c7 80%, 
+                transparent
+            );
+            animation: borderFlow 6s ease-in-out infinite;
+        }
+
+        @keyframes headerGlow {
+            0% { 
+                box-shadow: 
+                    0 8px 32px rgba(0, 0, 0, 0.9),
+                    0 0 80px rgba(120, 119, 198, 0.15),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+                background: linear-gradient(135deg, 
+                    rgba(0, 0, 0, 0.95), 
+                    rgba(10, 5, 20, 0.95), 
+                    rgba(20, 10, 30, 0.95), 
+                    rgba(30, 15, 40, 0.95)
+                );
+            }
+            100% { 
+                box-shadow: 
+                    0 12px 40px rgba(120, 119, 198, 0.25),
+                    0 0 100px rgba(255, 119, 198, 0.2),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+                background: linear-gradient(135deg, 
+                    rgba(5, 0, 10, 0.95), 
+                    rgba(15, 5, 25, 0.95), 
+                    rgba(25, 10, 35, 0.95), 
+                    rgba(35, 15, 45, 0.95)
+                );
+            }
+        }
+
+        @keyframes headerShimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes borderFlow {
+            0%, 100% { 
+                background: linear-gradient(90deg, 
+                    transparent, 
+                    #ff77c7 20%, 
+                    #7c3aed 40%, 
+                    #06b6d4 60%, 
+                    #ff77c7 80%, 
+                    transparent
+                );
+            }
+            50% { 
+                background: linear-gradient(90deg, 
+                    transparent, 
+                    #06b6d4 20%, 
+                    #ff77c7 40%, 
+                    #7c3aed 60%, 
+                    #06b6d4 80%, 
+                    transparent
+                );
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-shadow: 0 0 20px rgba(255, 119, 198, 0.6), 2px 2px 8px rgba(0, 0, 0, 0.5);
+            animation: logoFloat 8s ease-in-out infinite;
+            position: relative;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, #ff77c7, #7c3aed, #06b6d4, #ff77c7);
+            border-radius: 15px;
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.3s ease;
+            animation: logoGlow 10s ease-in-out infinite alternate;
+        }
+
+        .logo:hover::before {
+            opacity: 0.3;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { 
+                transform: translateY(0px) scale(1);
+                text-shadow: 0 0 20px rgba(255, 119, 198, 0.6), 2px 2px 8px rgba(0, 0, 0, 0.5);
+            }
+            50% { 
+                transform: translateY(-8px) scale(1.05);
+                text-shadow: 0 0 30px rgba(120, 219, 226, 0.8), 2px 2px 12px rgba(0, 0, 0, 0.7);
+            }
+        }
+
+        @keyframes logoGlow {
+            0% { background: linear-gradient(45deg, #ff77c7, #7c3aed, #06b6d4, #ff77c7); }
+            100% { background: linear-gradient(45deg, #06b6d4, #ff77c7, #7c3aed, #06b6d4); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.3rem;
+            background: linear-gradient(135deg, 
+                rgba(0, 0, 0, 0.4), 
+                rgba(10, 5, 20, 0.4), 
+                rgba(20, 10, 30, 0.4)
+            );
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            backdrop-filter: blur(20px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.3),
+                0 0 40px rgba(120, 119, 198, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: navGlow 10s ease-in-out infinite alternate;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                transparent, 
+                rgba(255, 119, 199, 0.05), 
+                transparent, 
+                rgba(124, 58, 237, 0.05), 
+                transparent
+            );
+            border-radius: 60px;
+            animation: navShimmer 15s linear infinite;
+        }
+
+        @keyframes navGlow {
+            0% { 
+                box-shadow: 
+                    0 8px 25px rgba(0, 0, 0, 0.3),
+                    0 0 40px rgba(120, 119, 198, 0.1),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            }
+            100% { 
+                box-shadow: 
+                    0 12px 35px rgba(120, 119, 198, 0.2),
+                    0 0 60px rgba(255, 119, 198, 0.15),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        @keyframes navShimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(300%) rotate(45deg); }
+        }
+
+        nav a, #langToggle {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            padding: 0.7rem 1.2rem;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            z-index: 2;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.05), 
+                rgba(255, 255, 255, 0.02)
+            );
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            white-space: nowrap;
+            animation: menuItemFloat 12s ease-in-out infinite;
+            will-change: transform, box-shadow;
+            cursor: pointer;
+        }
+
+        #langToggle {
+            background: linear-gradient(135deg, #ff77c7, #7c3aed);
+            border: 1px solid rgba(255, 119, 198, 0.5);
+        }
+
+        nav li:nth-child(1) a { animation-delay: 0s; }
+        nav li:nth-child(2) a { animation-delay: 0.3s; }
+        nav li:nth-child(3) a { animation-delay: 0.6s; }
+        nav li:nth-child(4) a { animation-delay: 0.9s; }
+        nav li:nth-child(5) a { animation-delay: 1.2s; }
+
+        @keyframes menuItemFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(1);
+                box-shadow: 0 5px 15px rgba(255, 119, 198, 0.1);
+            }
+            20% { 
+                transform: translateY(-2px) rotate(0.5deg) scale(1.01);
+                box-shadow: 0 8px 20px rgba(120, 219, 226, 0.15);
+            }
+            40% { 
+                transform: translateY(-4px) rotate(0deg) scale(1.02);
+                box-shadow: 0 10px 25px rgba(124, 58, 237, 0.2);
+            }
+            60% { 
+                transform: translateY(-3px) rotate(-0.5deg) scale(1.01);
+                box-shadow: 0 8px 20px rgba(255, 119, 198, 0.15);
+            }
+            80% { 
+                transform: translateY(-1px) rotate(0deg) scale(1);
+                box-shadow: 0 6px 18px rgba(120, 219, 226, 0.12);
+            }
+        }
+
+        nav a::before, #langToggle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, 
+                rgba(255, 119, 198, 0.4), 
+                rgba(124, 58, 237, 0.3), 
+                transparent
+            );
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            will-change: width, height;
+        }
+
+        nav a::after, #langToggle::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                rgba(255, 119, 198, 0.1), 
+                rgba(124, 58, 237, 0.1), 
+                rgba(6, 182, 212, 0.1),
+                rgba(255, 119, 198, 0.1)
+            );
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border-radius: 40px;
+            z-index: -1;
+            transform: scale(0.8) rotate(90deg);
+            will-change: opacity, transform;
+        }
+
+        nav a:hover::before, #langToggle:hover::before {
+            width: 200%;
+            height: 200%;
+        }
+
+        nav a:hover::after, #langToggle:hover::after {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        nav a:hover, #langToggle:hover {
+            color: #ffffff;
+            transform: translateY(-8px) scale(1.08) rotate(2deg);
+            box-shadow: 
+                0 15px 40px rgba(255, 119, 198, 0.4),
+                0 0 30px rgba(255, 119, 198, 0.3),
+                0 8px 16px rgba(0, 0, 0, 0.2);
+            text-shadow: 
+                0 0 15px rgba(255, 119, 198, 0.8),
+                0 0 30px rgba(255, 119, 198, 0.4);
+            border-color: rgba(255, 119, 198, 0.5);
+            background: linear-gradient(135deg, 
+                rgba(255, 119, 198, 0.15), 
+                rgba(124, 58, 237, 0.15)
+            );
+            animation: none;
+        }
+
+        nav a:active, #langToggle:active {
+            transform: translateY(-6px) scale(1.03) rotate(1deg);
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(106, 176, 76, 0.1) 0%, transparent 70%);
+            animation: heroGlow 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: titleSlideIn 1.5s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes titleSlideIn {
+            0% { opacity: 0; transform: translateY(-50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: subtitleFadeIn 2s ease-out 0.5s both;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes subtitleFadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 0.9; transform: translateY(0); }
+        }
+
+        .section {
+            padding: 4rem 0;
+            margin: 2rem 0;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.8), rgba(26, 26, 46, 0.8), rgba(22, 33, 62, 0.8));
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(120, 119, 198, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: sectionFloat 18s ease-in-out infinite alternate;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(120, 119, 198, 0.1), transparent, rgba(255, 119, 198, 0.05), transparent);
+            animation: sectionShimmer 25s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes sectionFloat {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-5px); }
+        }
+
+        @keyframes sectionShimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ff77c7;
+            text-shadow: 0 0 20px rgba(255, 119, 198, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .pollution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .pollution-card {
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(30, 30, 50, 0.9), rgba(40, 40, 70, 0.9));
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transform: translateY(0);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(120, 119, 198, 0.3);
+            animation: cardPulse 10s ease-in-out infinite alternate;
+        }
+
+        .pollution-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .pollution-card:hover::before {
+            left: 100%;
+        }
+
+        @keyframes cardPulse {
+            0% { 
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+                border-color: rgba(120, 119, 198, 0.3);
+            }
+            100% { 
+                box-shadow: 0 12px 40px rgba(120, 119, 198, 0.2);
+                border-color: rgba(255, 119, 198, 0.4);
+            }
+        }
+
+        .pollution-card:nth-child(2) {
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(50, 30, 80, 0.9), rgba(70, 40, 100, 0.9));
+            border: 1px solid rgba(255, 119, 198, 0.3);
+            animation-delay: 0.5s;
+        }
+
+        .pollution-card:nth-child(3) {
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(60, 30, 60, 0.9), rgba(80, 40, 80, 0.9));
+            border: 1px solid rgba(120, 219, 226, 0.3);
+            animation-delay: 1s;
+        }
+
+        .pollution-card:nth-child(4) {
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(70, 30, 30, 0.9), rgba(90, 40, 40, 0.9));
+            border: 1px solid rgba(229, 93, 135, 0.3);
+            animation-delay: 1.5s;
+        }
+
+        .pollution-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(120, 119, 198, 0.4);
+            border-color: rgba(255, 119, 198, 0.6);
+        }
+
+        .pollution-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: iconFloat 6s ease-in-out infinite;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 10px rgba(255, 119, 198, 0.3));
+        }
+
+        .pollution-card:hover .pollution-icon {
+            transform: scale(1.3) rotate(15deg);
+            filter: drop-shadow(0 0 20px rgba(255, 119, 198, 0.6));
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg);
+                filter: drop-shadow(0 0 10px rgba(255, 119, 198, 0.3));
+            }
+            50% { 
+                transform: translateY(-8px) rotate(5deg);
+                filter: drop-shadow(0 0 15px rgba(120, 219, 226, 0.4));
+            }
+        }
+
+        .pollution-card:nth-child(1) .pollution-icon { animation-delay: 0s; }
+        .pollution-card:nth-child(2) .pollution-icon { animation-delay: 0.3s; }
+        .pollution-card:nth-child(3) .pollution-icon { animation-delay: 0.6s; }
+        .pollution-card:nth-child(4) .pollution-icon { animation-delay: 0.9s; }
+
+        .pollution-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pollution-card p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(40, 40, 70, 0.9), rgba(60, 40, 90, 0.9));
+            color: white;
+            border-radius: 20px;
+            border: 1px solid rgba(120, 119, 198, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(120, 119, 198, 0.3);
+            border-color: rgba(255, 119, 198, 0.5);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #ff77c7;
+            text-shadow: 0 0 20px rgba(255, 119, 198, 0.6);
+            animation: numberGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes numberGlow {
+            0% { 
+                color: #ff77c7;
+                text-shadow: 0 0 20px rgba(255, 119, 198, 0.6);
+            }
+            100% { 
+                color: #78dbe2;
+                text-shadow: 0 0 25px rgba(120, 219, 226, 0.8);
+            }
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .solution-card {
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(30, 30, 50, 0.9), rgba(40, 40, 70, 0.9));
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.5s ease;
+            border: 1px solid rgba(120, 119, 198, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(120, 119, 198, 0.4);
+            border-color: rgba(255, 119, 198, 0.6);
+        }
+
+        .solution-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: iconFloat 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 119, 198, 0.3));
+        }
+
+        .solution-progress {
+            margin-top: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #ff77c7, #7c3aed, #06b6d4);
+            border-radius: 4px;
+            transition: width 2s ease;
+            animation: progressGlow 3s ease-in-out infinite alternate;
+            width: 0%;
+        }
+
+        @keyframes progressGlow {
+            0% { box-shadow: 0 0 5px rgba(255, 119, 198, 0.3); }
+            100% { box-shadow: 0 0 15px rgba(255, 119, 198, 0.6); }
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: block;
+            color: #ff77c7;
+        }
+
+        .achievements-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .achievement-item {
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(30, 30, 50, 0.9));
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(120, 119, 198, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(120, 119, 198, 0.3);
+            border-color: rgba(255, 119, 198, 0.5);
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            animation: iconFloat 8s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 119, 198, 0.4));
+        }
+
+        .achievement-content h3 {
+            color: #ff77c7;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .achievement-content p {
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-date {
+            font-size: 0.9rem;
+            color: #78dbe2;
+            font-weight: 600;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .tip-card {
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(30, 30, 50, 0.9));
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(120, 119, 198, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(120, 119, 198, 0.3);
+            border-color: rgba(255, 119, 198, 0.5);
+        }
+
+        .tip-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff77c7;
+            text-shadow: 0 0 15px rgba(255, 119, 198, 0.6);
+            margin-bottom: 1rem;
+            animation: numberGlow 4s ease-in-out infinite alternate;
+        }
+
+        .tip-card h3 {
+            color: #78dbe2;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .tip-card p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .map-filter {
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(30, 30, 50, 0.9));
+            color: white;
+            border: 1px solid rgba(120, 119, 198, 0.3);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .map-filter:hover {
+            background: linear-gradient(135deg, rgba(255, 119, 198, 0.2), rgba(124, 58, 237, 0.2));
+            border-color: rgba(255, 119, 198, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .map-filter.active {
+            background: linear-gradient(135deg, #ff77c7, #7c3aed);
+            border-color: rgba(255, 119, 198, 0.8);
+            box-shadow: 0 8px 25px rgba(255, 119, 198, 0.3);
+        }
+
+        .pollution-point {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+        }
+
+        .pollution-point:hover {
+            transform: scale(1.5);
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+        }
+
+
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            header {
+                padding: 1rem 0;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+                text-align: center;
+            }
+
+            nav ul {
+                gap: 0.3rem;
+                padding: 0.6rem 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                max-width: 100%;
+            }
+            
+            nav a, #langToggle {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+                min-width: auto;
+                white-space: nowrap;
+            }
+
+            .hero {
+                padding: 2rem 0;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+                line-height: 1.2;
+                margin-bottom: 1rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .section {
+                padding: 2.5rem 0;
+                margin: 1.5rem 0;
+                border-radius: 20px;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+                text-align: center;
+            }
+
+            .pollution-grid,
+            .solutions-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .pollution-card,
+            .solution-card,
+            .tip-card {
+                padding: 1.5rem;
+                text-align: center;
+            }
+
+            .pollution-icon,
+            .solution-icon {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .stat-item {
+                padding: 1.5rem 1rem;
+            }
+
+            .stat-number {
+                font-size: 2.2rem;
+            }
+
+            .stat-label {
+                font-size: 0.9rem;
+            }
+
+            .achievements-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .achievement-item {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+            }
+
+            .achievement-icon {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .tip-number {
+                font-size: 1.5rem;
+            }
+
+            .tip-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .tip-card p {
+                font-size: 0.9rem;
+            }
+
+
+
+            #mapContainer {
+                height: 300px;
+                margin: 0 10px;
+            }
+
+            .map-filter {
+                padding: 0.6rem 1rem;
+                font-size: 0.8rem;
+                margin: 0.2rem;
+            }
+
+            #contactForm {
+                padding: 0 10px;
+            }
+
+            #contactForm input,
+            #contactForm select,
+            #contactForm textarea {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            #contactForm button {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                padding: 0.5rem;
+                gap: 0.2rem;
+            }
+
+            nav a, #langToggle {
+                padding: 0.5rem 0.7rem;
+                font-size: 0.75rem;
+            }
+
+            .section {
+                padding: 2rem 0;
+                margin: 1rem 0;
+            }
+
+            .section h2 {
+                font-size: 1.7rem;
+            }
+
+            .pollution-card,
+            .solution-card,
+            .tip-card {
+                padding: 1.2rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+
+
+            #mapContainer {
+                height: 250px;
+                margin: 0 5px;
+            }
+
+            .map-filter {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Touch-friendly improvements */
+        @media (hover: none) and (pointer: coarse) {
+            nav a, #langToggle {
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+
+
+            .map-filter {
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .pollution-card:hover,
+            .solution-card:hover,
+            .tip-card:hover {
+                transform: none;
+            }
+
+            .pollution-card:active,
+            .solution-card:active,
+            .tip-card:active {
+                transform: scale(0.98);
+                transition: transform 0.1s ease;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    🍃 ЭкоМир
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#pollution">Загрязнения</a></li>
+                        <li><a href="#solutions">Решения</a></li>
+                        <li><a href="#stats">Статистика</a></li>
+                        <li><a href="#achievements">Достижения</a></li>
+                        <li><a href="#tips">Советы</a></li>
+
+                        <li><a href="#map">Карта</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                        <li><button id="langToggle" onclick="toggleLanguage()">🌐 EN</button></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Защитим нашу планету вместе</h1>
+            <p>Каждое действие важно для сохранения экологии Земли</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <section id="pollution" class="section">
+            <h2>Основные причины загрязнения</h2>
+            <div class="pollution-grid">
+                <div class="pollution-card">
+                    <div class="pollution-icon">🏭</div>
+                    <h3>Промышленные выбросы</h3>
+                    <p>Заводы и фабрики выбрасывают в атмосферу вредные газы и химические вещества, загрязняя воздух и воду</p>
+                </div>
+                <div class="pollution-card">
+                    <div class="pollution-icon">🚗</div>
+                    <h3>Автомобильные выхлопы</h3>
+                    <p>Транспорт является одним из главных источников загрязнения воздуха в городах</p>
+                </div>
+                <div class="pollution-card">
+                    <div class="pollution-icon">🗑️</div>
+                    <h3>Бытовые отходы</h3>
+                    <p>Неправильная утилизация мусора приводит к загрязнению почвы и водоемов</p>
+                </div>
+                <div class="pollution-card">
+                    <div class="pollution-icon">🏗️</div>
+                    <h3>Вырубка лесов</h3>
+                    <p>Уничтожение лесов нарушает экосистему и увеличивает количество CO2 в атмосфере</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats" class="section">
+            <h2>Экологическая статистика</h2>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">8М</div>
+                    <div class="stat-label">тонн пластика в океане ежегодно</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15М</div>
+                    <div class="stat-label">деревьев вырубается каждый год</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">91%</div>
+                    <div class="stat-label">населения дышит загрязненным воздухом</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1М</div>
+                    <div class="stat-label">видов под угрозой исчезновения</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solutions" class="section">
+            <h2>Решения для экологии</h2>
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-icon">♻️</div>
+                    <h3>Переработка отходов</h3>
+                    <p>Сортируйте мусор и сдавайте на переработку. Один переработанный пластиковый контейнер экономит энергию для работы лампочки в течение 6 часов</p>
+                    <div class="solution-progress">
+                        <div class="progress-bar" data-progress="75"></div>
+                        <span class="progress-text">75% эффективность</span>
+                    </div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">🌱</div>
+                    <h3>Посадка деревьев</h3>
+                    <p>Одно дерево поглощает 22 кг CO2 в год. Присоединяйтесь к нашим акциям по озеленению городов и восстановлению лесов</p>
+                    <div class="solution-progress">
+                        <div class="progress-bar" data-progress="90"></div>
+                        <span class="progress-text">90% эффективность</span>
+                    </div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">⚡</div>
+                    <h3>Возобновляемая энергия</h3>
+                    <p>Солнечные панели и ветряные установки помогают снизить выбросы углерода на 80% по сравнению с традиционными источниками</p>
+                    <div class="solution-progress">
+                        <div class="progress-bar" data-progress="85"></div>
+                        <span class="progress-text">85% эффективность</span>
+                    </div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">🚲</div>
+                    <h3>Экологичный транспорт</h3>
+                    <p>Велосипеды, электромобили и общественный транспорт снижают загрязнение воздуха и помогают сохранить планету</p>
+                    <div class="solution-progress">
+                        <div class="progress-bar" data-progress="70"></div>
+                        <span class="progress-text">70% эффективность</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements" class="section">
+            <h2>Наши достижения</h2>
+            <div class="achievements-container">
+                <div class="achievement-item">
+                    <div class="achievement-icon">🏆</div>
+                    <div class="achievement-content">
+                        <h3>500,000 деревьев посажено</h3>
+                        <p>За последние 3 года мы организовали посадку полумиллиона деревьев в 50 городах России</p>
+                        <div class="achievement-date">2021-2024</div>
+                    </div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">🌊</div>
+                    <div class="achievement-content">
+                        <h3>1,200 тонн мусора убрано</h3>
+                        <p>Наши волонтеры очистили берега рек, озер и морей от пластикового мусора</p>
+                        <div class="achievement-date">2022-2024</div>
+                    </div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">👥</div>
+                    <div class="achievement-content">
+                        <h3>50,000 активных участников</h3>
+                        <p>К нашему движению присоединились десятки тысяч неравнодушных людей</p>
+                        <div class="achievement-date">2024</div>
+                    </div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">🎓</div>
+                    <div class="achievement-content">
+                        <h3>200 экологических уроков</h3>
+                        <p>Провели образовательные программы в школах и университетах</p>
+                        <div class="achievement-date">2023-2024</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tips" class="section">
+            <h2>Экологические советы</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-number">01</div>
+                    <h3>Экономьте воду</h3>
+                    <p>Закрывайте кран во время чистки зубов. Это экономит до 15 литров воды в день</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">02</div>
+                    <h3>Используйте многоразовые пакеты</h3>
+                    <p>Один многоразовый пакет заменяет 1000 пластиковых пакетов за свой срок службы</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">03</div>
+                    <h3>Выключайте свет</h3>
+                    <p>Экономия электроэнергии снижает выбросы CO2 и сохраняет природные ресурсы</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">04</div>
+                    <h3>Покупайте местные продукты</h3>
+                    <p>Местные продукты требуют меньше транспортировки и упаковки</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">05</div>
+                    <h3>Компостируйте органические отходы</h3>
+                    <p>Компост улучшает почву и снижает количество мусора на свалках</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">06</div>
+                    <h3>Ремонтируйте вместо покупки нового</h3>
+                    <p>Ремонт продлевает жизнь вещей и снижает потребление ресурсов</p>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="map" class="section">
+            <h2>Интерактивная карта загрязнений</h2>
+            <div style="max-width: 1000px; margin: 0 auto;">
+                <div style="background: linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(30, 30, 50, 0.9)); 
+                           padding: 2rem; border-radius: 20px; border: 1px solid rgba(120, 119, 198, 0.3);
+                           box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);">
+                    
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center;">
+                        <button onclick="showPollutionType('air')" class="map-filter active" data-type="air">
+                            🌫️ Загрязнение воздуха
+                        </button>
+                        <button onclick="showPollutionType('water')" class="map-filter" data-type="water">
+                            💧 Загрязнение воды
+                        </button>
+                        <button onclick="showPollutionType('waste')" class="map-filter" data-type="waste">
+                            🗑️ Свалки мусора
+                        </button>
+                        <button onclick="showPollutionType('forest')" class="map-filter" data-type="forest">
+                            🌳 Вырубка лесов
+                        </button>
+                    </div>
+                    
+                    <div id="mapContainer" style="position: relative; height: 400px; background: linear-gradient(135deg, #1a1a2e, #16213e); 
+                                                  border-radius: 15px; overflow: hidden; border: 1px solid rgba(120, 119, 198, 0.3);">
+                        
+                        <!-- Simplified map with pollution points -->
+                        <svg width="100%" height="100%" viewBox="0 0 800 400" style="position: absolute; top: 0; left: 0;">
+                            <!-- Background map outline -->
+                            <rect width="800" height="400" fill="url(#mapGradient)"/>
+                            <defs>
+                                <linearGradient id="mapGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#1a1a2e;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#16213e;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Russia outline (simplified) -->
+                            <path d="M50 150 L150 120 L300 100 L500 110 L700 130 L750 150 L720 250 L650 280 L500 290 L300 280 L150 260 Z" 
+                                  fill="rgba(120, 119, 198, 0.2)" stroke="rgba(255, 119, 198, 0.5)" stroke-width="2"/>
+                            
+                            <!-- Pollution points -->
+                            <g id="airPollution">
+                                <circle cx="200" cy="180" r="8" fill="#ff6b6b" class="pollution-point" data-info="Москва: Высокий уровень загрязнения воздуха"/>
+                                <circle cx="350" cy="200" r="6" fill="#ffa500" class="pollution-point" data-info="Екатеринбург: Средний уровень"/>
+                                <circle cx="500" cy="170" r="7" fill="#ff6b6b" class="pollution-point" data-info="Новосибирск: Высокий уровень"/>
+                                <circle cx="600" cy="190" r="5" fill="#ffa500" class="pollution-point" data-info="Красноярск: Средний уровень"/>
+                            </g>
+                            
+                            <g id="waterPollution" style="display: none;">
+                                <circle cx="180" cy="160" r="8" fill="#4ecdc4" class="pollution-point" data-info="Волга: Загрязнение промышленными стоками"/>
+                                <circle cx="400" cy="180" r="6" fill="#45b7d1" class="pollution-point" data-info="Обь: Нефтяное загрязнение"/>
+                                <circle cx="550" cy="200" r="7" fill="#4ecdc4" class="pollution-point" data-info="Енисей: Химическое загрязнение"/>
+                            </g>
+                            
+                            <g id="wastePollution" style="display: none;">
+                                <circle cx="220" cy="190" r="6" fill="#f39c12" class="pollution-point" data-info="Подмосковье: Крупная свалка"/>
+                                <circle cx="380" cy="210" r="8" fill="#e74c3c" class="pollution-point" data-info="Челябинск: Токсичные отходы"/>
+                                <circle cx="480" cy="180" r="5" fill="#f39c12" class="pollution-point" data-info="Омск: Промышленные отходы"/>
+                            </g>
+                            
+                            <g id="forestPollution" style="display: none;">
+                                <circle cx="300" cy="140" r="9" fill="#27ae60" class="pollution-point" data-info="Архангельская область: Вырубка тайги"/>
+                                <circle cx="450" cy="160" r="7" fill="#2ecc71" class="pollution-point" data-info="Иркутская область: Незаконная рубка"/>
+                                <circle cx="580" cy="150" r="8" fill="#27ae60" class="pollution-point" data-info="Приморский край: Вырубка лесов"/>
+                            </g>
+                        </svg>
+                        
+                        <div id="mapTooltip" style="position: absolute; background: rgba(0, 0, 0, 0.9); color: white; 
+                                                   padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.9rem; 
+                                                   pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+                                                   border: 1px solid rgba(255, 119, 198, 0.5); z-index: 10;"></div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div style="text-align: center; padding: 1rem; background: rgba(0, 0, 0, 0.3); border-radius: 10px;">
+                            <div style="color: #ff6b6b; font-size: 1.5rem; margin-bottom: 0.5rem;">●</div>
+                            <div style="font-size: 0.9rem;">Высокий уровень</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: rgba(0, 0, 0, 0.3); border-radius: 10px;">
+                            <div style="color: #ffa500; font-size: 1.5rem; margin-bottom: 0.5rem;">●</div>
+                            <div style="font-size: 0.9rem;">Средний уровень</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: rgba(0, 0, 0, 0.3); border-radius: 10px;">
+                            <div style="color: #4ecdc4; font-size: 1.5rem; margin-bottom: 0.5rem;">●</div>
+                            <div style="font-size: 0.9rem;">Низкий уровень</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2>Свяжитесь с нами</h2>
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div style="background: linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(30, 30, 50, 0.9)); 
+                           padding: 2rem; border-radius: 20px; border: 1px solid rgba(120, 119, 198, 0.3);
+                           box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);">
+                    
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📧</div>
+                        <h3 style="color: #ff77c7; margin-bottom: 1rem;">Присоединяйтесь к нашему движению</h3>
+                        <p style="opacity: 0.9;">Оставьте свои контакты, и мы расскажем о наших экологических проектах</p>
+                    </div>
+                    
+                    <form id="contactForm" style="display: grid; gap: 1.5rem;">
+                        <div>
+                            <label for="contactName" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #78dbe2;">
+                                Ваше имя:
+                            </label>
+                            <input type="text" id="contactName" 
+                                   style="width: 100%; padding: 1rem; border: 1px solid rgba(120, 119, 198, 0.3); 
+                                          border-radius: 15px; font-size: 1rem; background: rgba(15, 15, 15, 0.8); 
+                                          color: white; transition: all 0.3s ease;"
+                                   placeholder="Введите ваше имя">
+                        </div>  
+                        
+                        <div>
+                            <label for="contactEmail" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #78dbe2;">
+                                Email:
+                            </label>
+                            <input type="email" id="contactEmail" 
+                                   style="width: 100%; padding: 1rem; border: 1px solid rgba(120, 119, 198, 0.3); 
+                                          border-radius: 15px; font-size: 1rem; background: rgba(15, 15, 15, 0.8); 
+                                          color: white; transition: all 0.3s ease;"
+                                   placeholder="your@email.com">
+                        </div>
+                        
+                        <div>
+                            <label for="contactInterest" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #78dbe2;">
+                                Что вас интересует:
+                            </label>
+                                <select id="contactInterest" 
+                                    style="width: 100%; padding: 1rem; border: 1px solid rgba(120, 119, 198, 0.3); 
+                                           border-radius: 15px; font-size: 1rem; background: rgba(15, 15, 15, 0.8); 
+                                           color: white; transition: all 0.3s ease;">
+                                <option value="">Выберите направление</option>
+                                <option value="volunteer">Волонтерство</option>
+                                <option value="education">Экологическое образование</option>
+                                <option value="cleanup">Уборка территорий</option>
+                                <option value="planting">Посадка деревьев</option>
+                                <option value="recycling">Переработка отходов</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="contactMessage" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: #78dbe2;">
+                                Ваше сообщение:
+                            </label>
+                            <textarea id="contactMessage" rows="6"
+                                      style="width: 100%; padding: 1rem; border: 1px solid rgba(120, 119, 198, 0.3); 
+                                             border-radius: 15px; font-size: 1rem; background: rgba(15, 15, 15, 0.8); 
+                                             color: white; transition: all 0.3s ease; resize: vertical; min-height: 120px;"
+                                      placeholder="Напишите здесь ваше сообщение, идеи, предложения или вопросы об экологии..."></textarea>
+                        </div>
+                        
+                        <button type="submit" 
+                                style="background: linear-gradient(135deg, #ff77c7, #7c3aed); color: white; 
+                                       padding: 1rem 2rem; border: none; border-radius: 50px; font-size: 1.1rem; 
+                                       font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+                                       box-shadow: 0 8px 25px rgba(255, 119, 198, 0.3);"
+                                onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 35px rgba(255, 119, 198, 0.5)'"
+                                onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 25px rgba(255, 119, 198, 0.3)'">
+                            🌱 Присоединиться к движению
+                        </button>
+                    </form>
+                    
+                    <div id="contactStatus" style="margin-top: 1.5rem; padding: 1rem; border-radius: 10px; display: none; text-align: center;"></div>
+                    
+                    <div style="margin-top: 2rem; text-align: center; padding-top: 2rem; border-top: 1px solid rgba(120, 119, 198, 0.2);">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                            <div>
+                                <div style="color: #ff77c7; font-size: 1.2rem; margin-bottom: 0.5rem;">📍 Адрес</div>
+                                <div style="opacity: 0.9; font-size: 0.9rem;">Ташкент, ул. Экологическая, 1</div>
+                            </div>
+                            <div>
+                                <div style="color: #78dbe2; font-size: 1.2rem; margin-bottom: 0.5rem;">📞 Телефон</div>
+                                <div style="opacity: 0.9; font-size: 0.9rem;">+998 33 402 32 03</div>
+                            </div>
+                        </div>
+                        <div style="color: #ff77c7; font-size: 0.9rem; opacity: 0.8;">
+                            Мы ответим в течение 24 часов
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Hackathon link at bottom left -->
+    <div style="position: fixed; bottom: 20px; left: 20px; z-index: 1000;">
+        <a href="https://hackatoonalooootak.com" target="_blank" rel="noopener noreferrer" 
+           style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.6); text-decoration: none; 
+                  background: rgba(0, 0, 0, 0.7); padding: 0.5rem 1rem; border-radius: 20px; 
+                  backdrop-filter: blur(10px); border: 1px solid rgba(255, 119, 198, 0.2);
+                  transition: all 0.3s ease;"
+           onmouseover="this.style.color='rgba(255, 255, 255, 0.9)'; this.style.background='rgba(255, 119, 198, 0.2)'; this.style.borderColor='rgba(255, 119, 198, 0.5)'; this.style.transform='translateY(-2px)'"
+           onmouseout="this.style.color='rgba(255, 255, 255, 0.6)'; this.style.background='rgba(0, 0, 0, 0.7)'; this.style.borderColor='rgba(255, 119, 198, 0.2)'; this.style.transform='translateY(0)'">
+            🚀 hackatoonalooootak
+        </a>
+    </div>
+
+    <script>
+        // Telegram Bot Configuration - ВСТАВЬТЕ СЮДА ВАШ ТОКЕН
+        // const TELEGRAM_BOT_TOKEN = '8327326128:AAE9EWkCn9kF2coVPS94QlbZx42VsSEr4iA';
+        // const TELEGRAM_CHAT_ID = '8079130668';
+        //  apiUrl: 'https://api.telegram.org/bot'
+        
+         const TELEGRAM_CONFIG = {
+            botToken: '8327326128:AAE9EWkCn9kF2coVPS94QlbZx42VsSEr4iA', // Замените на токен вашего бота
+            chatId: '8079130668',     // Замените на ID чата/канала
+            apiUrl: 'https://api.telegram.org/bot'
+        };
+         async function sendToTelegram(message) {
+            try {
+                const url = `${TELEGRAM_CONFIG.apiUrl}${TELEGRAM_CONFIG.botToken}/sendMessage`;
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CONFIG.chatId,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                if (response.ok) {
+                    console.log('✅ Сообщение отправлено в Telegram');
+                    return true;
+                } else {
+                    console.error('❌ Ошибка отправки в Telegram:', response.status);
+                    return false;
+                }
+            } catch (error) {
+                console.error('❌ Ошибка подключения к Telegram:', error);
+                return false;
+            }
+        }
+        function formatTelegramMessage(data) {
+            const interests = {
+                'transport': '🚲 Экологичный транспорт',
+                'energy': '⚡ Возобновляемая энергия', 
+                'waste': '♻️ Переработка отходов',
+                'food': '🥬 Осознанное питание',
+                'water': '💧 Экономия воды',
+                'trees': '🌱 Посадка деревьев'
+            };
+
+            return `🌍 <b>Новая заявка с ЭкоПланеты!</b>
+
+👤 <b>Имя:</b> ${data.firstName} ${data.lastName}
+📧 <b>Email:</b> ${data.email}
+📱 <b>Телефон:</b> ${data.phone || 'Не указан'}
+
+🎯 <b>Интересы:</b> ${interests[data.interest] || data.interest}
+
+💭 <b>Сообщение:</b>
+${data.message || 'Не указано'}
+
+📋 <b>Подписки:</b>
+${data.newsletter ? '✅' : '❌'} Рассылка советов
+${data.events ? '✅' : '❌'} Уведомления о мероприятиях
+
+⏰ <b>Время:</b> ${new Date().toLocaleString('ru-RU')}`;
+        }
+        // Обработка контактной формы
+        document.addEventListener('DOMContentLoaded', () => {
+            const contactForm = document.getElementById('contactForm');
+            const formSuccess = document.getElementById('formSuccess');
+            
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Получаем данные формы
+                const formData = new FormData(contactForm);
+                const data = Object.fromEntries(formData);
+                
+                // Валидация
+                if (!data.firstName || !data.lastName || !data.email || !data.interest) {
+                    alert('Пожалуйста, заполните все обязательные поля (отмечены *)');
+                    return;
+                }
+                
+                // Проверка email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(data.email)) {
+                    alert('Пожалуйста, введите корректный email адрес');
+                    return;
+                }
+                
+                // Анимация отправки
+                const submitButton = contactForm.querySelector('.submit-button');
+                const originalText = submitButton.innerHTML;
+                
+                submitButton.innerHTML = '<span class="button-text">Отправляем...</span><span class="button-icon">⏳</span>';
+                submitButton.disabled = true;
+                
+                // Отправляем в Telegram (СТРОКА 1310)
+                const telegramMessage = formatTelegramMessage(data);
+                const telegramSent = await sendToTelegram(telegramMessage);
+                
+                setTimeout(() => {
+                    // Скрываем форму и показываем сообщение об успехе
+                    contactForm.style.display = 'none';
+                    formSuccess.classList.add('show');
+                    
+                    // Обновляем сообщение об успехе в зависимости от статуса Telegram
+                    const successMessage = formSuccess.querySelector('p');
+                    if (telegramSent) {
+                        successMessage.innerHTML = 'Мы отправили вам персональные экологические советы на email и уведомили команду через Telegram! Вместе мы изменим мир! 🌍📱';
+                    } else {
+                        successMessage.innerHTML = 'Мы отправили вам персональные экологические советы на email. Вместе мы изменим мир! 🌍 <br><small style="opacity:0.7">(Уведомление в Telegram временно недоступно)</small>';
+                    }
+                    
+                    // Сохраняем данные в localStorage для демонстрации
+                    localStorage.setItem('ecoFormData', JSON.stringify({
+                        ...data,
+                        submittedAt: new Date().toISOString(),
+                        telegramSent: telegramSent
+                    }));
+                    
+                    console.log('Данные формы сохранены:', data);
+                    console.log('Telegram статус:', telegramSent ? 'Отправлено' : 'Ошибка');
+                }, 1500);
+            });
+        // Language functionality
+        let currentLanguage = 'ru';
+        
+        const translations = {
+            ru: {
+                // Navigation
+                navPollution: 'Загрязнения',
+                navSolutions: 'Решения',
+                navStats: 'Статистика',
+                navAchievements: 'Достижения',
+                navTips: 'Советы',
+
+                navMap: 'Карта',
+                navContact: 'Контакты',
+                langButton: '🌐 EN',
+                
+                // Hero
+                heroTitle: 'Защитим нашу планету вместе',
+                heroSubtitle: 'Каждое действие важно для сохранения экологии Земли',
+                
+                // Pollution section
+                pollutionTitle: 'Основные причины загрязнения',
+                pollutionCard1Title: 'Промышленные выбросы',
+                pollutionCard1Text: 'Заводы и фабрики выбрасывают в атмосферу вредные газы и химические вещества, загрязняя воздух и воду',
+                pollutionCard2Title: 'Автомобильные выхлопы',
+                pollutionCard2Text: 'Транспорт является одним из главных источников загрязнения воздуха в городах',
+                pollutionCard3Title: 'Бытовые отходы',
+                pollutionCard3Text: 'Неправильная утилизация мусора приводит к загрязнению почвы и водоемов',
+                pollutionCard4Title: 'Вырубка лесов',
+                pollutionCard4Text: 'Уничтожение лесов нарушает экосистему и увеличивает количество CO2 в атмосфере',
+                
+                // Stats section
+                statsTitle: 'Экологическая статистика',
+                stat1Label: 'тонн пластика в океане ежегодно',
+                stat2Label: 'деревьев вырубается каждый год',
+                stat3Label: 'населения дышит загрязненным воздухом',
+                stat4Label: 'видов под угрозой исчезновения',
+                
+                // Solutions section
+                solutionsTitle: 'Решения для экологии',
+                solution1Title: 'Переработка отходов',
+                solution1Text: 'Сортируйте мусор и сдавайте на переработку. Один переработанный пластиковый контейнер экономит энергию для работы лампочки в течение 6 часов',
+                solution2Title: 'Посадка деревьев',
+                solution2Text: 'Одно дерево поглощает 22 кг CO2 в год. Присоединяйтесь к нашим акциям по озеленению городов и восстановлению лесов',
+                solution3Title: 'Возобновляемая энергия',
+                solution3Text: 'Солнечные панели и ветряные установки помогают снизить выбросы углерода на 80% по сравнению с традиционными источниками',
+                solution4Title: 'Экологичный транспорт',
+                solution4Text: 'Велосипеды, электромобили и общественный транспорт снижают загрязнение воздуха и помогают сохранить планету',
+                
+                // Contact section
+                contactTitle: 'Свяжитесь с нами',
+                contactSubtitle: 'Присоединяйтесь к нашему движению',
+                contactDescription: 'Оставьте свои контакты, и мы расскажем о наших экологических проектах',
+                contactNameLabel: 'Ваше имя:',
+                contactEmailLabel: 'Email:',
+                contactInterestLabel: 'Что вас интересует:',
+                contactMessageLabel: 'Сообщение (необязательно):',
+                contactButton: '🌱 Присоединиться к движению'
+            },
+            en: {
+                // Navigation
+                navPollution: 'Pollution',
+                navSolutions: 'Solutions',
+                navStats: 'Statistics',
+                navAchievements: 'Achievements',
+                navTips: 'Tips',
+
+                navMap: 'Map',
+                navContact: 'Contact',
+                langButton: '🌐 RU',
+                
+                // Hero
+                heroTitle: 'Protect Our Planet Together',
+                heroSubtitle: 'Every action matters for preserving Earth\'s ecology',
+                
+                // Pollution section
+                pollutionTitle: 'Main Causes of Pollution',
+                pollutionCard1Title: 'Industrial Emissions',
+                pollutionCard1Text: 'Factories and plants release harmful gases and chemicals into the atmosphere, polluting air and water',
+                pollutionCard2Title: 'Vehicle Exhaust',
+                pollutionCard2Text: 'Transportation is one of the main sources of air pollution in cities',
+                pollutionCard3Title: 'Household Waste',
+                pollutionCard3Text: 'Improper waste disposal leads to soil and water contamination',
+                pollutionCard4Title: 'Deforestation',
+                pollutionCard4Text: 'Forest destruction disrupts ecosystems and increases CO2 levels in the atmosphere',
+                
+                // Stats section
+                statsTitle: 'Environmental Statistics',
+                stat1Label: 'tons of plastic in ocean annually',
+                stat2Label: 'trees cut down each year',
+                stat3Label: 'of population breathes polluted air',
+                stat4Label: 'species under threat of extinction',
+                
+                // Solutions section
+                solutionsTitle: 'Environmental Solutions',
+                solution1Title: 'Waste Recycling',
+                solution1Text: 'Sort waste and recycle. One recycled plastic container saves energy to power a light bulb for 6 hours',
+                solution2Title: 'Tree Planting',
+                solution2Text: 'One tree absorbs 22 kg of CO2 per year. Join our urban greening and forest restoration campaigns',
+                solution3Title: 'Renewable Energy',
+                solution3Text: 'Solar panels and wind turbines help reduce carbon emissions by 80% compared to traditional sources',
+                solution4Title: 'Eco-friendly Transport',
+                solution4Text: 'Bicycles, electric cars and public transport reduce air pollution and help preserve the planet',
+                
+                // Contact section
+                contactTitle: 'Contact Us',
+                contactSubtitle: 'Join Our Movement',
+                contactDescription: 'Leave your contacts and we\'ll tell you about our environmental projects',
+                contactNameLabel: 'Your Name:',
+                contactEmailLabel: 'Email:',
+                contactInterestLabel: 'What interests you:',
+                contactMessageLabel: 'Message (optional):',
+                contactButton: '🌱 Join the Movement'
+            }
+        };
+        
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'ru' ? 'en' : 'ru';
+            updateLanguage();
+        }
+        
+        function updateLanguage() {
+            const t = translations[currentLanguage];
+            
+            // Update navigation
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks[0].textContent = t.navPollution;
+            navLinks[1].textContent = t.navSolutions;
+            navLinks[2].textContent = t.navStats;
+            navLinks[3].textContent = t.navAchievements;
+            navLinks[4].textContent = t.navTips;
+            navLinks[5].textContent = t.navMap;
+            navLinks[6].textContent = t.navContact;
+            
+            // Update language button
+            document.getElementById('langToggle').innerHTML = t.langButton;
+            
+            // Update hero section
+            document.querySelector('.hero h1').textContent = t.heroTitle;
+            document.querySelector('.hero p').textContent = t.heroSubtitle;
+            
+            // Update section titles
+            document.querySelector('#pollution h2').textContent = t.pollutionTitle;
+            document.querySelector('#stats h2').textContent = t.statsTitle;
+            document.querySelector('#solutions h2').textContent = t.solutionsTitle;
+            document.querySelector('#contact h2').textContent = t.contactTitle;
+            
+            // Update pollution cards
+            const pollutionCards = document.querySelectorAll('#pollution .pollution-card');
+            if (pollutionCards[0]) {
+                pollutionCards[0].querySelector('h3').textContent = t.pollutionCard1Title;
+                pollutionCards[0].querySelector('p').textContent = t.pollutionCard1Text;
+            }
+            if (pollutionCards[1]) {
+                pollutionCards[1].querySelector('h3').textContent = t.pollutionCard2Title;
+                pollutionCards[1].querySelector('p').textContent = t.pollutionCard2Text;
+            }
+            if (pollutionCards[2]) {
+                pollutionCards[2].querySelector('h3').textContent = t.pollutionCard3Title;
+                pollutionCards[2].querySelector('p').textContent = t.pollutionCard3Text;
+            }
+            if (pollutionCards[3]) {
+                pollutionCards[3].querySelector('h3').textContent = t.pollutionCard4Title;
+                pollutionCards[3].querySelector('p').textContent = t.pollutionCard4Text;
+            }
+            
+            // Update stats labels
+            const statLabels = document.querySelectorAll('.stat-label');
+            if (statLabels[0]) statLabels[0].textContent = t.stat1Label;
+            if (statLabels[1]) statLabels[1].textContent = t.stat2Label;
+            if (statLabels[2]) statLabels[2].textContent = t.stat3Label;
+            if (statLabels[3]) statLabels[3].textContent = t.stat4Label;
+            
+            // Update solution cards
+            const solutionCards = document.querySelectorAll('#solutions .solution-card');
+            if (solutionCards[0]) {
+                solutionCards[0].querySelector('h3').textContent = t.solution1Title;
+                solutionCards[0].querySelector('p').textContent = t.solution1Text;
+            }
+            if (solutionCards[1]) {
+                solutionCards[1].querySelector('h3').textContent = t.solution2Title;
+                solutionCards[1].querySelector('p').textContent = t.solution2Text;
+            }
+            if (solutionCards[2]) {
+                solutionCards[2].querySelector('h3').textContent = t.solution3Title;
+                solutionCards[2].querySelector('p').textContent = t.solution3Text;
+            }
+            if (solutionCards[3]) {
+                solutionCards[3].querySelector('h3').textContent = t.solution4Title;
+                solutionCards[3].querySelector('p').textContent = t.solution4Text;
+            }
+            
+            // Update contact section
+            const contactH3 = document.querySelector('#contact h3');
+            const contactP = document.querySelector('#contact p');
+            if (contactH3) contactH3.textContent = t.contactSubtitle;
+            if (contactP) contactP.textContent = t.contactDescription;
+            
+            const labels = document.querySelectorAll('#contact label');
+            if (labels[0]) labels[0].textContent = t.contactNameLabel;
+            if (labels[1]) labels[1].textContent = t.contactEmailLabel;
+            if (labels[2]) labels[2].textContent = t.contactInterestLabel;
+            if (labels[3]) labels[3].textContent = t.contactMessageLabel;
+            
+            const submitBtn = document.querySelector('#contactForm button[type="submit"]');
+            if (submitBtn) submitBtn.innerHTML = t.contactButton;
+        }
+        
+        // Send message to Telegram
+        async function sendToTelegram(message) {
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                return response.ok;
+            } catch (error) {
+                console.error('Error sending to Telegram:', error);
+                return false;
+            }
+        }
+
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Анимация появления элементов при прокрутке
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Применяем анимацию к карточкам
+        document.querySelectorAll('.pollution-card, .stat-item, .solution-card, .achievement-item, .tip-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Анимация прогресс-баров
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBar = entry.target.querySelector('.progress-bar');
+                    if (progressBar) {
+                        const progress = progressBar.getAttribute('data-progress');
+                        setTimeout(() => {
+                            progressBar.style.width = progress + '%';
+                        }, 500);
+                    }
+                    progressObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.solution-card').forEach(card => {
+            progressObserver.observe(card);
+        });
+
+        // Счетчик для статистики
+        function animateCounter(element, target, suffix = '') {
+            let current = 0;
+            const increment = target / 80;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                
+                if (suffix === 'М') {
+                    element.textContent = (current / 1000000).toFixed(0) + 'М';
+                } else if (suffix === '%') {
+                    element.textContent = Math.floor(current) + '%';
+                } else {
+                    element.textContent = Math.floor(current) + suffix;
+                }
+            }, 25);
+        }
+
+        // Запускаем анимацию счетчиков при появлении секции
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const numbers = entry.target.querySelectorAll('.stat-number');
+                    const configs = [
+                        { target: 8000000, suffix: 'М' },
+                        { target: 15000000, suffix: 'М' },
+                        { target: 91, suffix: '%' },
+                        { target: 1000000, suffix: 'М' }
+                    ];
+                    
+                    numbers.forEach((number, index) => {
+                        if (configs[index]) {
+                            animateCounter(number, configs[index].target, configs[index].suffix);
+                        }
+                    });
+                    
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+
+
+        // Interactive map functionality
+        function showPollutionType(type) {
+            // Hide all pollution groups with fade effect
+            document.querySelectorAll('#airPollution, #waterPollution, #wastePollution, #forestPollution').forEach(group => {
+                group.style.opacity = '0';
+                group.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => {
+                    group.style.display = 'none';
+                }, 300);
+            });
+
+            // Show selected pollution type with fade in effect
+            setTimeout(() => {
+                const targetGroup = document.getElementById(type + 'Pollution');
+                if (targetGroup) {
+                    targetGroup.style.display = 'block';
+                    setTimeout(() => {
+                        targetGroup.style.opacity = '1';
+                    }, 50);
+                }
+            }, 300);
+
+            // Update filter buttons with animation
+            document.querySelectorAll('.map-filter').forEach(btn => {
+                btn.classList.remove('active');
+                // Reset button styles with transition
+                btn.style.transition = 'all 0.3s ease';
+                btn.style.background = 'linear-gradient(135deg, rgba(15, 15, 15, 0.9), rgba(30, 30, 50, 0.9))';
+                btn.style.borderColor = 'rgba(120, 119, 198, 0.3)';
+                btn.style.transform = 'translateY(0) scale(1)';
+                btn.style.boxShadow = 'none';
+            });
+            
+            // Activate selected button with enhanced animation
+            const activeBtn = document.querySelector(`[data-type="${type}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.style.background = 'linear-gradient(135deg, #ff77c7, #7c3aed)';
+                activeBtn.style.borderColor = 'rgba(255, 119, 198, 0.8)';
+                activeBtn.style.transform = 'translateY(-3px) scale(1.05)';
+                activeBtn.style.boxShadow = '0 8px 25px rgba(255, 119, 198, 0.4)';
+                
+                // Add pulse effect
+                activeBtn.style.animation = 'buttonPulse 2s ease-in-out infinite';
+            }
+            
+            // Update map title based on selection
+            updateMapTitle(type);
+        }
+        
+        // Add CSS for button pulse animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes buttonPulse {
+                0%, 100% { 
+                    box-shadow: 0 8px 25px rgba(255, 119, 198, 0.4);
+                }
+                50% { 
+                    box-shadow: 0 12px 35px rgba(255, 119, 198, 0.6);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Update map title function
+        function updateMapTitle(type) {
+            const mapSection = document.querySelector('#map h2');
+            const titles = {
+                'air': '🌫️ Карта загрязнения воздуха',
+                'water': '💧 Карта загрязнения воды', 
+                'waste': '🗑️ Карта свалок мусора',
+                'forest': '🌳 Карта вырубки лесов'
+            };
+            
+            if (mapSection && titles[type]) {
+                mapSection.style.transition = 'all 0.3s ease';
+                mapSection.style.opacity = '0.5';
+                setTimeout(() => {
+                    mapSection.textContent = titles[type];
+                    mapSection.style.opacity = '1';
+                }, 150);
+            }
+        }
+
+        // Map tooltip and interaction functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tooltip = document.getElementById('mapTooltip');
+            
+            // Initialize map interactions
+            initializeMapInteractions();
+            
+            function initializeMapInteractions() {
+                // Re-attach event listeners to all pollution points
+                const pollutionPoints = document.querySelectorAll('.pollution-point');
+
+                pollutionPoints.forEach(point => {
+                    // Mouse hover effects
+                    point.addEventListener('mouseenter', function(e) {
+                        const info = this.getAttribute('data-info');
+                        tooltip.innerHTML = `<strong>${info}</strong><br><small>Нажмите для подробностей</small>`;
+                        tooltip.style.opacity = '1';
+                        
+                        // Enhanced hover effect
+                        this.style.transform = 'scale(2)';
+                        this.style.filter = 'drop-shadow(0 0 15px rgba(255, 255, 255, 0.8))';
+                    });
+
+                    point.addEventListener('mousemove', function(e) {
+                        const rect = document.getElementById('mapContainer').getBoundingClientRect();
+                        tooltip.style.left = (e.clientX - rect.left + 15) + 'px';
+                        tooltip.style.top = (e.clientY - rect.top - 15) + 'px';
+                    });
+
+                    point.addEventListener('mouseleave', function() {
+                        tooltip.style.opacity = '0';
+                        this.style.transform = 'scale(1)';
+                        this.style.filter = 'drop-shadow(0 0 5px rgba(255, 255, 255, 0.3))';
+                    });
+                    
+                    // Click interaction
+                    point.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const info = this.getAttribute('data-info');
+                        showPollutionDetails(info, this);
+                    });
+                });
+            }
+            
+            // Show detailed pollution information
+            function showPollutionDetails(info, element) {
+                // Create detailed info popup
+                const existingPopup = document.querySelector('.pollution-popup');
+                if (existingPopup) {
+                    existingPopup.remove();
+                }
+                
+                const popup = document.createElement('div');
+                popup.className = 'pollution-popup';
+                popup.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: linear-gradient(135deg, rgba(15, 15, 15, 0.95), rgba(30, 30, 50, 0.95));
+                    color: white;
+                    padding: 2rem;
+                    border-radius: 20px;
+                    border: 1px solid rgba(255, 119, 198, 0.5);
+                    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+                    z-index: 1000;
+                    max-width: 400px;
+                    text-align: center;
+                    backdrop-filter: blur(20px);
+                    animation: popupFadeIn 0.3s ease;
+                `;
+                
+                const [location, description] = info.split(': ');
+                
+                popup.innerHTML = `
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">📍</div>
+                    <h3 style="color: #ff77c7; margin-bottom: 1rem; font-size: 1.3rem;">${location}</h3>
+                    <p style="margin-bottom: 1.5rem; opacity: 0.9; line-height: 1.6;">${description}</p>
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <button onclick="this.parentElement.parentElement.remove()" 
+                                style="background: linear-gradient(135deg, #ff77c7, #7c3aed); 
+                                       color: white; border: none; padding: 0.8rem 1.5rem; 
+                                       border-radius: 25px; cursor: pointer; font-weight: 600;
+                                       transition: all 0.3s ease;">
+                            ✓ Понятно
+                        </button>
+                        <button onclick="reportPollution('${location}')" 
+                                style="background: linear-gradient(135deg, rgba(255, 119, 198, 0.2), rgba(124, 58, 237, 0.2)); 
+                                       color: white; border: 1px solid rgba(255, 119, 198, 0.5); 
+                                       padding: 0.8rem 1.5rem; border-radius: 25px; cursor: pointer; 
+                                       font-weight: 600; transition: all 0.3s ease;">
+                            📢 Сообщить о проблеме
+                        </button>
+                    </div>
+                `;
+                
+                // Add popup animation CSS
+                const popupStyle = document.createElement('style');
+                popupStyle.textContent = `
+                    @keyframes popupFadeIn {
+                        0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+                        100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                    }
+                `;
+                document.head.appendChild(popupStyle);
+                
+                document.body.appendChild(popup);
+                
+                // Close popup when clicking outside
+                setTimeout(() => {
+                    document.addEventListener('click', function closePopup(e) {
+                        if (!popup.contains(e.target)) {
+                            popup.remove();
+                            document.removeEventListener('click', closePopup);
+                        }
+                    });
+                }, 100);
+            }
+            
+            // Report pollution function
+            window.reportPollution = function(location) {
+                const popup = document.querySelector('.pollution-popup');
+                if (popup) popup.remove();
+                
+                // Scroll to contact form
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                
+                // Pre-fill contact form
+                setTimeout(() => {
+                    const messageField = document.getElementById('contactMessage');
+                    const interestField = document.getElementById('contactInterest');
+                    
+                    if (messageField) {
+                        messageField.value = `Хочу сообщить о проблеме загрязнения в районе: ${location}. `;
+                        messageField.focus();
+                    }
+                    
+                    if (interestField) {
+                        interestField.value = 'other';
+                    }
+                    
+                    showContactStatus('📝 Форма готова для отправки сообщения о загрязнении', 'info');
+                }, 1000);
+            };
+            
+            // Re-initialize interactions when map type changes
+            const originalShowPollutionType = window.showPollutionType;
+            window.showPollutionType = function(type) {
+                originalShowPollutionType(type);
+                setTimeout(() => {
+                    initializeMapInteractions();
+                }, 400);
+            };
+        });
+
+        // Contact form functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            
+            // Add input focus effects with CSS
+            const inputStyles = document.createElement('style');
+            inputStyles.textContent = `
+                #contactForm input:focus,
+                #contactForm select:focus,
+                #contactForm textarea:focus {
+                    border-color: rgba(255, 119, 198, 0.6) !important;
+                    box-shadow: 0 0 15px rgba(255, 119, 198, 0.3) !important;
+                    outline: none !important;
+                }
+                
+                #contactForm input,
+                #contactForm select,
+                #contactForm textarea {
+                    transition: all 0.3s ease !important;
+                }
+            `;
+            document.head.appendChild(inputStyles);
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('contactName').value.trim();
+                const email = document.getElementById('contactEmail').value.trim();
+                const interest = document.getElementById('contactInterest').value;
+                const message = document.getElementById('contactMessage').value.trim();
+                
+                // Validate form
+                if (!name || !email || !interest || !message) {
+                    showContactStatus('❌ Пожалуйста, заполните все поля формы!', 'error');
+                    return;
+                }
+                
+                // Email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showContactStatus('❌ Пожалуйста, введите корректный email адрес!', 'error');
+                    return;
+                }
+                
+                // Show loading state
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '⏳ Отправка...';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.7';
+                
+                showContactStatus('📤 Отправка сообщения...', 'info');
+                
+                setTimeout(() => {
+                    // Store contact info locally
+                    const contactData = {
+                        name: name,
+                        email: email,
+                        interest: interest,
+                        message: message,
+                        timestamp: new Date().toISOString(),
+                        id: Date.now()
+                    };
+                    
+                    // Save to localStorage
+                    let contacts = JSON.parse(localStorage.getItem('ecoContacts') || '[]');
+                    contacts.push(contactData);
+                    localStorage.setItem('ecoContacts', JSON.stringify(contacts));
+                    
+                    // Success message
+                    showContactStatus('✅ Спасибо за интерес к нашему движению! Мы свяжемся с вами в ближайшее время.', 'success');
+                    
+                    // Reset form
+                    contactForm.reset();
+                    
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
+                    
+                    // Show personalized welcome message
+                    setTimeout(() => {
+                        let welcomeMessage = '';
+                        switch(interest) {
+                            case 'volunteer':
+                                welcomeMessage = '🤝 Отлично! Волонтеры - основа нашего движения. Мы расскажем о ближайших акциях по уборке территорий и посадке деревьев.';
+                                break;
+                            case 'education':
+                                welcomeMessage = '📚 Замечательно! Образование - ключ к экологическому будущему. Мы пригласим вас на наши лекции и семинары.';
+                                break;
+                            case 'cleanup':
+                                welcomeMessage = '🧹 Прекрасно! Чистые города начинаются с таких людей как вы. Следующая акция уборки уже скоро!';
+                                break;
+                            case 'planting':
+                                welcomeMessage = '🌱 Здорово! Каждое дерево делает наш мир лучше. Присоединяйтесь к нашим акциям озеленения!';
+                                break;
+                            case 'recycling':
+                                welcomeMessage = '♻️ Отлично! Переработка - будущее нашей планеты. Мы покажем, как правильно сортировать отходы.';
+                                break;
+                            default:
+                                welcomeMessage = '🌍 Спасибо за желание помочь планете! Вместе мы сделаем мир чище и зеленее.';
+                        }
+                        
+                        showContactStatus(welcomeMessage, 'success');
+                    }, 3000);
+                    
+                }, 2000);
+            });
+        });
+
+        // Show contact status message
+        function showContactStatus(message, type) {
+            const statusDiv = document.getElementById('contactStatus');
+            statusDiv.style.display = 'block';
+            statusDiv.innerHTML = message;
+            
+            if (type === 'success') {
+                statusDiv.style.background = 'linear-gradient(135deg, #00b894, #00cec9)';
+                statusDiv.style.color = 'white';
+                statusDiv.style.border = '1px solid #00b894';
+            } else if (type === 'error') {
+                statusDiv.style.background = 'linear-gradient(135deg, #e17055, #d63031)';
+                statusDiv.style.color = 'white';
+                statusDiv.style.border = '1px solid #e17055';
+            } else {
+                statusDiv.style.background = 'linear-gradient(135deg, #74b9ff, #0984e3)';
+                statusDiv.style.color = 'white';
+                statusDiv.style.border = '1px solid #74b9ff';
+            }
+            
+            // Auto hide after 6 seconds for success messages
+            if (type === 'success') {
+                setTimeout(() => {
+                    statusDiv.style.display = 'none';
+                }, 6000);
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9828b49b04d07d90',t:'MTc1ODQ0ODcyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
